@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "EmailSchedule" ADD COLUMN "delayBetween" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN "hourlyLimit" INTEGER NOT NULL DEFAULT 100;

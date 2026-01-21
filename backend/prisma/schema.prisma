@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model EmailSchedule {
+  id            Int     @id @default(autoincrement())
+  email         String
+  subject       String
+  body          String
+  scheduledAt   DateTime
+  status        String     @default("scheduled")
+  delayBetween  Int        @default(0)
+  hourlyLimit   Int        @default(100)
+  createdAt     DateTime   @default(now())
+}
+
+model SentEmail {
+  id        Int     @id @default(autoincrement())
+  email     String
+  subject   String
+  body      String
+  sentAt    DateTime @default(now())
+  status    String
+}
